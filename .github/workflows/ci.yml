@@ -1,0 +1,20 @@
+name: ci
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    uses: tty-pt/ci/.github/workflows/all-in-one.yml@main
+    with:
+      name: nd-mob-gl
+      deps: "libstele,libxylem,liblamina,nd-mob"
+      deps_pacman: "libstele,libxylem,liblamina,nd-mob"
+      deps_winget_tty: "libstele libxylem liblamina nd-mob"
+      deps_android: "libstele,libxylem,liblamina,nd-mob"
+      deps_ios: "libstele,libxylem,liblamina,nd-mob"
+      publish_to: "deb,apk,rpm,pacman,brew,openbsd,winget,android-lib,ios-lib"
+      test_command: "true"
+    secrets: inherit
